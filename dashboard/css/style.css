@@ -1,0 +1,637 @@
+/* 
+   CANECA INTELIGENTE - HOJA DE ESTILOS PREMIUM 
+   Estilo: Dark Mode con Glassmorphism y Acentos Luminosos (Neumorfismo/Cyberpunk sutil)
+*/
+
+:root {
+    --bg-dark: #090d16;
+    --card-bg: rgba(17, 24, 39, 0.55);
+    --card-bg-hover: rgba(24, 34, 54, 0.65);
+    --border-color: rgba(255, 255, 255, 0.08);
+    
+    /* Colores Temáticos */
+    --color-accent: #06b6d4;      /* Cyan brillante */
+    --color-accent-rgb: 6, 182, 212;
+    --color-primary: #6366f1;     /* Indigo */
+    --color-secondary: #a855f7;   /* Púrpura */
+    
+    /* Estados de Basura */
+    --color-empty: #10b981;       /* Verde Esmeralda */
+    --color-warning: #f59e0b;     /* Amarillo Ámbar */
+    --color-full: #ef4444;        /* Rojo Vibrante */
+    
+    /* Tipografía */
+    --font-main: 'Outfit', sans-serif;
+}
+
+/* --- ESTILOS GENERALES Y ESTRUCTURA --- */
+body.dark-theme {
+    background-color: var(--bg-dark);
+    color: #f3f4f6;
+    font-family: var(--font-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efectos de Brillo Orgánico en el Fondo (Glow Spots) */
+.bg-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: 0.15;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glow-1 {
+    background: radial-gradient(circle, var(--color-primary) 0%, transparent 70%);
+    top: -10%;
+    left: -10%;
+}
+
+.glow-2 {
+    background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
+    bottom: -10%;
+    right: -10%;
+}
+
+/* Header Navbar Estilo Glass */
+.dashboard-header {
+    background: rgba(9, 13, 22, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.brand-icon-wrapper {
+    width: 42px;
+    height: 42px;
+    background: rgba(6, 182, 212, 0.12);
+    border: 1px solid rgba(6, 182, 212, 0.25);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: 0 0 18px rgba(6, 182, 212, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.brand-icon-wrapper:hover {
+    transform: scale(1.05) rotate(-5deg);
+    border-color: rgba(6, 182, 212, 0.5);
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.35);
+}
+
+.text-accent {
+    color: var(--color-accent) !important;
+}
+
+/* --- BRAND / LOGO --- */
+.brand-text {
+    display: flex;
+    align-items: baseline;
+    gap: 1px;
+}
+
+.brand-smart {
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: -0.06em;
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.08);
+}
+
+.brand-rash {
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #06b6d4 0%, #22d3ee 50%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.35));
+    animation: brandGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes brandGlow {
+    0% { filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.25)); }
+    100% { filter: drop-shadow(0 0 14px rgba(6, 182, 212, 0.55)); }
+}
+
+.tracking-tight {
+    letter-spacing: -0.05em;
+}
+
+.tracking-wider {
+    letter-spacing: 0.1em;
+}
+
+/* --- TARJETAS GLASSMORPHISM --- */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.glow-border {
+    border-color: rgba(6, 182, 212, 0.3);
+    box-shadow: 0 0 25px rgba(6, 182, 212, 0.15);
+}
+
+/* Títulos de Tarjetas */
+.card-title-custom {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.card-subtitle-custom {
+    font-size: 0.8rem;
+    color: #9ca3af;
+    margin-bottom: 0;
+}
+
+.bg-dark-card {
+    background: rgba(10, 15, 26, 0.6);
+}
+
+/* --- COMPONENTE INTERACTIVO: CANECA 3D/CSS --- */
+.caneca-visual-container {
+    perspective: 800px;
+    width: 100%;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.caneca-wrapper {
+    position: relative;
+    width: 150px;
+    height: 240px;
+    transform-style: preserve-3d;
+    transform: rotateX(10deg) rotateY(-5deg);
+    transition: transform 0.8s ease-in-out;
+}
+
+/* Tapa de la Caneca (Lid) */
+.caneca-lid-group {
+    position: absolute;
+    top: -24px;
+    left: -5px;
+    width: 160px;
+    height: 28px;
+    z-index: 5;
+    transform-origin: bottom center;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Tirador superior de la tapa */
+.caneca-lid-handle {
+    position: absolute;
+    top: -10px;
+    left: 65px;
+    width: 30px;
+    height: 10px;
+    background: linear-gradient(135deg, #4b5563, #1f2937);
+    border-radius: 4px 4px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Estructura circular/cilíndrica superior */
+.caneca-lid-top {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #6b7280, #374151);
+    border-radius: 50% / 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+/* Clase dinámica aplicada por JavaScript cuando está abierta */
+.caneca-lid-group.open {
+    transform: translateY(-25px) rotateX(-85deg) rotateZ(5deg);
+}
+
+/* Cuerpo de la Caneca (Body) */
+.caneca-body {
+    position: absolute;
+    width: 150px;
+    height: 230px;
+    background: linear-gradient(90deg, rgba(31, 41, 55, 0.85) 0%, rgba(17, 24, 39, 0.85) 50%, rgba(31, 41, 55, 0.85) 100%);
+    border-radius: 0 0 25px 25px / 0 0 15px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 5px 20px rgba(0, 0, 0, 0.6), 0 15px 25px rgba(0, 0, 0, 0.5);
+    overflow: hidden; /* Corta el nivel de llenado para que quede dentro */
+}
+
+/* Rejilla de Profundidad */
+.caneca-depth-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 15px 15px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Nivel de Llenado Dinámico (Waste Fill) */
+.caneca-fill-level {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%; /* Controlado por JS */
+    background: linear-gradient(180deg, var(--color-empty) 0%, rgba(16, 185, 129, 0.4) 100%);
+    border-radius: 0 0 24px 24px / 0 0 14px 14px;
+    transition: height 1s cubic-bezier(0.25, 0.8, 0.25, 1), background 1s ease;
+    z-index: 2;
+}
+
+/* Ondas animadas en la superficie de la basura/nivel */
+.wave {
+    position: absolute;
+    top: -12px;
+    width: 200%;
+    height: 24px;
+    background: inherit;
+    border-radius: 40%;
+    opacity: 0.6;
+}
+
+.wave-1 {
+    left: -50%;
+    animation: waveMotion 6s infinite linear;
+    filter: brightness(1.1);
+}
+
+.wave-2 {
+    left: -25%;
+    animation: waveMotion 9s infinite linear reverse;
+    opacity: 0.4;
+    filter: brightness(0.9);
+}
+
+@keyframes waveMotion {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Elementos de Basura Flotantes (Debris) */
+.debris {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+.d-1 { width: 8px; height: 8px; top: 15px; left: 30px; transform: rotate(15deg); }
+.d-2 { width: 6px; height: 12px; top: 25px; right: 40px; transform: rotate(-35deg); }
+.d-3 { width: 10px; height: 5px; top: 10px; right: 20px; transform: rotate(45deg); }
+
+/* Sombra proyectada inferior */
+.caneca-shadow {
+    position: absolute;
+    bottom: -15px;
+    left: 10px;
+    width: 130px;
+    height: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 50%;
+    filter: blur(5px);
+    z-index: -1;
+    transform: rotateX(80deg);
+}
+
+/* --- COMPONENTES DEL DASHBOARD & MTRICAS --- */
+
+/* Iconos de Estado */
+.lid-state-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    transition: all 0.4s ease;
+}
+
+.lid-state-icon-wrapper.closed {
+    background: rgba(75, 85, 99, 0.15);
+    border: 1px solid rgba(75, 85, 99, 0.3);
+    color: #9ca3af;
+}
+
+.lid-state-icon-wrapper.open {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: var(--color-empty);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
+    animation: pulseIcon 2s infinite;
+}
+
+@keyframes pulseIcon {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Iconos de Clima */
+.climate-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+/* Badge de Estado del Dispositivo */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-connected {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #34d399;
+}
+.status-connected .status-dot {
+    background: var(--color-empty);
+    animation: statusBlink 1.5s infinite;
+}
+
+.status-disconnected {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #f87171;
+}
+.status-disconnected .status-dot {
+    background: var(--color-full);
+}
+
+.status-simulating {
+    background: rgba(6, 182, 212, 0.15);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    color: #22d3ee;
+}
+.status-simulating .status-dot {
+    background: var(--color-accent);
+    animation: statusBlink 2s infinite;
+}
+
+@keyframes statusBlink {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+/* --- ELEMENTOS DE CONTROL --- */
+
+/* Botón Especial para la Tapa */
+.btn-action-lid {
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary) 100%);
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(6, 182, 212, 0.25);
+}
+
+.btn-action-lid:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+    filter: brightness(1.1);
+}
+
+.btn-action-lid:active {
+    transform: translateY(1px);
+}
+
+.btn-action-lid.open-state {
+    background: linear-gradient(135deg, #4b5563 0%, #1f2937 100%);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Personalización de inputs deslizantes (Range) */
+.custom-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 5px;
+    background: #1e293b;
+    outline: none;
+}
+
+.custom-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    cursor: pointer;
+    transition: transform 0.1s;
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+.custom-range::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.accent-range::-webkit-slider-thumb {
+    background: var(--color-accent);
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+/* Interruptor Personalizado (Switch) */
+.custom-switch {
+    background-color: #1e293b !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    cursor: pointer;
+}
+
+.custom-switch:checked {
+    background-color: var(--color-accent) !important;
+    border-color: var(--color-accent) !important;
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.3) !important;
+}
+
+/* Ajustes del Histórico y Gráficos */
+.chart-container-custom {
+    position: relative;
+    height: 250px;
+    width: 100%;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.fill-dot { background-color: var(--color-accent); }
+.temp-dot { background-color: var(--color-warning); }
+
+.bg-accent-light { background-color: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.2); }
+.bg-warning-light { background-color: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.2); }
+
+/* --- SECCIÓN DE SIMULACIÓN (CONSOLA) --- */
+#simulatorConsole {
+    transition: all 0.5s ease;
+}
+
+#simulatorConsole.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    display: none;
+}
+
+.uppercase-tag {
+    letter-spacing: 0.05em;
+    font-size: 0.7rem;
+    padding: 4px 8px;
+}
+
+/* Alert Notification Overrides */
+.alert {
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.x-small {
+    font-size: 0.75rem;
+}
+
+/* --- POPUP OVERLAY --- */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease;
+}
+
+.popup-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.popup-card {
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem 2.5rem;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    animation: popupIn 0.3s ease;
+}
+
+@keyframes popupIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.popup-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.popup-icon.danger { color: #ef4444; }
+.popup-icon.warning { color: #f59e0b; }
+
+.popup-message {
+    color: #f1f5f9;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.popup-close {
+    background: linear-gradient(135deg, #06b6d4, #6366f1);
+    color: #fff;
+    border: none;
+    padding: 0.6rem 2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.popup-close:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(6, 182, 212, 0.3);
+}
+
+/* Adaptación responsive adicional */
+@media (max-width: 768px) {
+    .caneca-visual-container {
+        height: 280px;
+    }
+    
+    .caneca-wrapper {
+        width: 120px;
+        height: 200px;
+    }
+    
+    .caneca-body {
+        width: 120px;
+        height: 190px;
+    }
+
+    .popup-card {
+        padding: 1.5rem;
+    }
+}
