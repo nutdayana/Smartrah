@@ -1,0 +1,61 @@
+Smartrah
+Integrantes
+Nicole Payares
+Nicoll Blanco
+Descripción del proyecto
+
+Smartrah es una caneca de basura inteligente diseñada para monitorear el nivel de llenado en tiempo real. El sistema utiliza un sensor ultrasónico conectado a un ESP32 para medir la distancia entre la parte superior de la caneca y los residuos depositados. Con esta información se calcula el porcentaje de ocupación y se muestra en una interfaz gráfica desarrollada para el monitoreo del sistema.
+
+Además, cuando el nivel de llenado supera el 80%, la aplicación genera una alerta indicando que la caneca debe ser vaciada para evitar desbordamientos y mejorar la gestión de residuos.
+
+Problema identificado
+
+En muchos espacios educativos, empresariales y domésticos, las canecas de basura son revisadas manualmente para determinar si necesitan ser vaciadas. Este proceso puede generar retrasos en la recolección, acumulación excesiva de residuos y una gestión ineficiente de los recursos encargados de la limpieza.
+
+La falta de monitoreo en tiempo real dificulta conocer el estado de llenado de las canecas, lo que puede ocasionar desbordamientos y afectar la higiene de los espacios.
+
+Objetivo general
+
+Diseñar e implementar una caneca inteligente capaz de monitorear su nivel de llenado mediante sensores y mostrar la información en una interfaz gráfica en tiempo real.
+
+Objetivos específicos
+Implementar un sensor ultrasónico para medir la distancia entre la tapa y los residuos.
+Programar el ESP32 para procesar los datos obtenidos por el sensor.
+Calcular el porcentaje de ocupación de la caneca a partir de las mediciones realizadas.
+Desarrollar una interfaz gráfica para visualizar el estado de llenado.
+Generar alertas automáticas cuando el nivel de ocupación supere el 80%.
+Componentes utilizados
+Componente	Cantidad	Función
+ESP32	1	Controlador principal
+Sensor ultrasónico	1	Medición del nivel de llenado
+Resistencias	Varias	Protección y acondicionamiento de señales
+Cables macho y hembra	Varios	Conexiones eléctricas
+Caneca diseñada en 3D	1	Estructura física del prototipo
+Arquitectura del sistema
+
+Sensor ultrasónico → ESP32 → Aplicación gráfica
+
+ESP32 → Procesamiento de datos → Cálculo de porcentaje → Alertas de llenado
+
+Funcionamiento
+El sensor ultrasónico mide continuamente la distancia hasta la superficie de los residuos.
+El ESP32 recibe la información y calcula el porcentaje de ocupación de la caneca.
+Los datos son enviados a la interfaz gráfica.
+La interfaz muestra el porcentaje de llenado en tiempo real.
+Cuando el nivel supera el 80%, se genera una alerta indicando que la caneca debe ser vaciada.
+Código fuente
+
+El código principal del proyecto se encuentra en la carpeta correspondiente del repositorio. Este programa permite realizar la lectura del sensor ultrasónico, calcular el porcentaje de llenado y enviar la información a la interfaz gráfica.
+
+Estado actual del proyecto
+
+Proyecto funcional y en fase de validación mediante pruebas de llenado y monitoreo en tiempo real.
+
+Mejoras futuras
+Incorporar notificaciones remotas mediante una aplicación móvil.
+Registrar históricos de llenado en una base de datos.
+Integrar múltiples canecas en una misma plataforma de monitoreo.
+Implementar alimentación autónoma mediante energía solar.
+Conclusiones
+
+El proyecto permitió aplicar conocimientos de electrónica, programación e Internet de las Cosas para desarrollar una solución orientada a la gestión inteligente de residuos. Se comprobó que es posible monitorear el nivel de llenado de una caneca en tiempo real y generar alertas automáticas que faciliten su administración.
