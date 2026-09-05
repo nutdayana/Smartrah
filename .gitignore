@@ -1,0 +1,6 @@
+# Credenciales locales (no subir a git)
+firmware/config.h
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db

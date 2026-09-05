@@ -1,11 +1,12 @@
 #include <WiFi.h>
 #include <PubSubClient.h>
+#include "config.h"
 
 // =======================
 // WIFI
 // =======================
-const char* ssid = "ESTUDIANTES";
-const char* password = "Americana#45";
+const char* ssid = SSID_;
+const char* password = PASSWORD_;
 
 // =======================
 // MQTT
